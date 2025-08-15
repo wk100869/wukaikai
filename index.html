@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>浪漫表白豪华版</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    font-family: "Microsoft YaHei", sans-serif;
+    background: radial-gradient(ellipse at center, #0a0a1a, #000);
+    color: white; display: flex; justify-content: center; align-items: center; text-align: center;
+  }
+  canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+  #meteorCanvas, #heartCanvas, #sparkleCanvas { z-index: 100; }
+  .text-container {
+    position: relative; z-index: 200;
+    max-width: 80%; padding: 20px;
+    background: rgba(0,0,0,0.25); border-radius: 15px;
+    backdrop-filter: blur(8px);
+    overflow-y: auto; max-height: 80%;
+    animation: fadeIn 2s ease;
+    text-align: left;
+  }
+  .text-container p {
+    user-select: none;
+    margin-bottom: 1.2em; /* 每段间距 */
+    line-height: 1.6em;
+  }
+  @keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+  #musicControl {
+    position: fixed; bottom: 20px; right: 20px; z-index: 300;
+    background: rgba(255,255,255,0.3); border:none; border-radius:50%; padding:10px; cursor:pointer; backdrop-filter: blur(5px);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="meteorCanvas"></canvas>
+<canvas id="heartCanvas"></canvas>
+<canvas id="sparkleCanvas"></canvas>
+
+<div class="text-container">
+  <p>张蕊，想认认真真跟你说点心里话，可能有点长，但都是我这段时间最真实的感受。算算日子，从我们第一次见面到现在，快两个月了，时间过得真快，感觉昨天才刚认识，但回头一看，我们居然已经一起出去了好几次了，从每一次见面，无论是看博物馆、还是带你吃美食、还是一起去KTV唱歌，还是一起去游泳，都让我觉得特别舒服放松，带给了我一种不一样的感觉。</p>
+
+  <p>你知道吗？我最喜欢的就是和吃饭你聊天的时候，你说话时认真的样子，笑起来眼睛弯弯的样子，还有你那些脑袋里讨论美食可爱发问的小观点，让我觉得特别真实，也特别吸引我。你不经意间流露出的细心，比如咱俩第一次约会，你把相关的烤肉美食路线都规划好了，虽然可能只是小事，但真的让我心里暖暖的，感觉你是个心思很细腻、很善良的女孩。</p>
+
+  <p>这一个半月里，我发现自己有些变化。我会开始不自觉地留意你喜欢什么、对什么感兴趣；遇到好玩的事情或者看到好看的风景或者视频，第一个念头就是想发给你看；晚上睡前，也常常会想想你今天过得怎么样。这种自然而然地想靠近你、想更多地了解你、想跟你分享生活的感觉，越来越清晰也越来越强烈。</p>
+
+  <p>所以，张蕊，我今天想非常认真地告诉你：我真的很喜欢你。 这种喜欢，不是一时兴起。它是我想认认真真去了解你这个人——你的过去、你的现在、你对未来的想法；是我想在你开心的时候陪你一起笑，在你遇到困难的时候能给你一点支持；是我希望我们能有更多“一起”的时光，一起去尝试新事物，一起经历更多平凡或不平凡的日子。</p>
+
+  <p>我觉得你特别好，值得被用心对待、被珍惜，关心你的日常，想记得你爱吃什么、不爱吃什么;想在你加班累了的时候，给你带杯热饮或者简单按按肩膀;想在你身体不舒服的时候，陪你去医院或者提醒你按时吃药。希望你能在我面前，开心就大笑，难过就倾诉，累了就休息，完全不用强撑。我会认真听你说的每句话，无论是开心的分享还是小小的烦恼。当你遇到不顺心的事，我不敢说一定能解决，但我一定会在你身边，给你一个可以依靠的肩膀，或者安静地陪着你。</p>
+
+  <p>关于未来，我不仅仅是想现在对你好，更希望这种“好”能细水长流。我想和你一起规划那些小小的期待:比如周末去发现一家新开的小店，假期一起去某个地方旅行看风景，或者只是窝在家里看一部我们都喜欢的电影。我期待的是，在未来的日子里，无论遇到阳光还是风雨，我们都能是彼此最信任、最愿意分享和依靠的那个人。我想努力，让和你在一起的每一天，都让你我感受到被在乎、被支持和被稳稳地爱着。</p>
+
+  <p>我鼓起勇气跟你说这些，就是想清楚地告诉你我的心意:我想和你在一起，认认真真地在一起，郑重的邀请你做我的女朋友。我希望我的这份心意像一颗种子一样落在你心里。但我想让你知道的是，我站在这里，心意清晰而坚定，用一生守护你支持你，想给你一个完整的家，一起去共同经历接下来的一切。我想成为那个可以名正言顺关心你、陪伴你、支持你的人，和你一起创造属于我们的故事。</p>
+</div>
+
+<audio id="bgm" src="爱的钢琴曲.mp3" autoplay loop></audio>
+<button id="musicControl">🎵</button>
+
+<script>
+// 音乐控制
+const audio = document.getElementById('bgm');
+const btn = document.getElementById('musicControl');
+btn.addEventListener('click', ()=>{
+  if(audio.paused){ audio.play(); btn.textContent='⏸'; }
+  else{ audio.pause(); btn.textContent='🎵'; }
+});
+document.body.addEventListener('click',()=>audio.play());
+
+// 画布设置
+const meteorCanvas = document.getElementById('meteorCanvas');
+const heartCanvas = document.getElementById('heartCanvas');
+const sparkleCanvas = document.getElementById('sparkleCanvas');
+const canvases = [meteorCanvas, heartCanvas, sparkleCanvas];
+canvases.forEach(c=>{
+  c.width = window.innerWidth; c.height = window.innerHeight;
+});
+window.addEventListener('resize',()=>{
+  canvases.forEach(c=>{c.width=window.innerWidth;c.height=window.innerHeight;});
+});
+
+// 流星雨
+const mCtx = meteorCanvas.getContext('2d');
+let meteors = [];
+for(let i=0;i<30;i++){
+  meteors.push({x:Math.random()*window.innerWidth, y:Math.random()*window.innerHeight, len:Math.random()*80+20, speed:Math.random()*4+4, opacity:Math.random()*0.5+0.5});
+}
+function drawMeteors(){
+  mCtx.clearRect(0,0,meteorCanvas.width, meteorCanvas.height);
+  meteors.forEach(m=>{
+    let grad = mCtx.createLinearGradient(m.x, m.y, m.x-m.len, m.y-m.len);
+    grad.addColorStop(0,'rgba(255,255,255,0)');
+    grad.addColorStop(1,'rgba(255,255,255,'+m.opacity+')');
+    mCtx.strokeStyle = grad;
+    mCtx.lineWidth=2;
+    mCtx.beginPath();
+    mCtx.moveTo(m.x, m.y);
+    mCtx.lineTo(m.x-m.len, m.y-m.len);
+    mCtx.stroke();
+    m.x += m.speed; m.y += m.speed;
+    if(m.x>window.innerWidth || m.y>window.innerHeight){ m.x=Math.random()*window.innerWidth; m.y=-10; }
+  });
+  requestAnimationFrame(drawMeteors);
+}
+drawMeteors();
+
+// 漂浮爱心
+const hCtx = heartCanvas.getContext('2d');
+let hearts = [];
+function createHeart(){
+  return {
+    x: Math.random()*window.innerWidth,
+    y: window.innerHeight + 20,
+    size: Math.random()*0.3+0.2,
+    speed: Math.random()*1.5+0.5,
+    alpha: Math.random()*0.5+0.5
+  };
+}
+for(let i=0;i<25;i++) hearts.push(createHeart());
+function drawHearts(){
+  hCtx.clearRect(0,0,heartCanvas.width,heartCanvas.height);
+  hearts.forEach(h=>{
+    hCtx.save();
+    hCtx.translate(h.x,h.y);
+    hCtx.scale(h.size,h.size);
+    hCtx.beginPath();
+    hCtx.moveTo(0,-50);
+    hCtx.bezierCurveTo(50,-100,150,-25,0,100);
+    hCtx.bezierCurveTo(-150,-25,-50,-100,0,-50);
+    hCtx.fillStyle=`rgba(255,105,180,${h.alpha})`;
+    hCtx.fill();
+    hCtx.restore();
+    h.y -= h.speed;
+    if(h.y<-150) Object.assign(h, createHeart());
+  });
+  requestAnimationFrame(drawHearts);
+}
+drawHearts();
+
+// 闪烁小星点
+const sCtx = sparkleCanvas.getContext('2d');
+let sparks = [];
+for(let i=0;i<100;i++){
+  sparks.push({x:Math.random()*window.innerWidth, y:Math.random()*window.innerHeight, r:Math.random()*2+1, alpha:Math.random()});
+}
+function drawSparks(){
+  sCtx.clearRect(0,0,sparkleCanvas.width,sparkleCanvas.height);
+  sparks.forEach(s=>{
+    s.alpha += (Math.random()*0.02-0.01);
+    if(s.alpha>1) s.alpha=1;
+    if(s.alpha<0) s.alpha=0;
+    sCtx.beginPath();
+    sCtx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    sCtx.fillStyle='rgba(255,255,255,'+s.alpha+')';
+    sCtx.fill();
+  });
+  requestAnimationFrame(drawSparks);
+}
+drawSparks();
+</script>
+</body>
+</html>
